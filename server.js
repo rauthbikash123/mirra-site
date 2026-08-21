@@ -12,10 +12,6 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '15mb' }));
 app.use(express.static(__dirname));
 
-// Model used for virtual garment try-on, hosted on Replicate
-const MODEL_VERSION =
-  'c871bb9b046607b680449ecbae55fd8c6d945e0ee747c2657a7f4d5100ac3e2'; // idm-vton
-
 app.post('/api/tryon', async (req, res) => {
   try {
     const token = process.env.REPLICATE_API_TOKEN;
@@ -31,24 +27,26 @@ app.post('/api/tryon', async (req, res) => {
       return res.status(400).json({ error: 'Both photos are required.' });
     }
 
-    // Kick off the prediction on Replicate, and wait for the result
-    // (Prefer: wait makes this a single request instead of polling).
-    const createResp = await fetch('https://api.replicate.com/v1/predictions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-        Prefer: 'wait'
-      },
-      body: JSON.stringify({
-        version: MODEL_VERSION,
-        input: {
-          human_img: personImage,
-          garm_img: garmentImage,
-          garment_des: 'clothing item'
-        }
-      })
-    });
+    // Call the model by name (not a pinned version id) so this always uses
+    // whatever the current version is — avoids breaking when the model updates.
+    const createResp = await fetch(
+      'https://api.replicate.com/v1/models/cuuupid/idm-vton/predictions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          Prefer: 'wait'
+        },
+        body: JSON.stringify({
+          input: {
+            human_img: personImage,
+            garm_img: garmentImage,
+            garment_des: 'clothing item'
+          }
+        })
+      }
+    );
 
     const prediction = await createResp.json();
 
