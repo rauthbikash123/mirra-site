@@ -1,0 +1,15 @@
+{
+  "name": "mirra-tryon",
+  "version": "1.0.0",
+  "description": "MIRRA virtual fitting room - server with Replicate AI try-on",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

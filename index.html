@@ -25,151 +25,90 @@
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
   }
+  .display{ font-family:'Playfair Display', Georgia, serif; font-weight:600; letter-spacing:-0.01em; }
 
-  .display{
-    font-family:'Playfair Display', Georgia, serif;
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
-
-  /* NAV */
   nav{
     position:fixed; top:0; left:0; right:0; z-index:50;
     display:flex; justify-content:space-between; align-items:center;
     padding:22px 24px;
     background:linear-gradient(to bottom, rgba(11,11,16,0.9), transparent);
   }
-  .logo{
-    font-family:'Playfair Display', Georgia, serif;
-    font-size:20px; letter-spacing:0.08em; font-weight:700;
-  }
-  .logo span{color:var(--gold);}
-  nav a{
-    color:var(--silk); text-decoration:none; font-size:13px;
-    letter-spacing:0.08em; text-transform:uppercase; opacity:0.75;
-  }
+  .logo{ font-family:'Playfair Display', Georgia, serif; font-size:20px; letter-spacing:0.08em; font-weight:700; }
+  .logo span{ color:var(--gold); }
+  nav a{ color:var(--silk); text-decoration:none; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.75; }
 
-  /* HERO */
-  .hero{
-    position:relative;
-    min-height:100svh;
-    display:flex; flex-direction:column; justify-content:center;
-    padding:100px 24px 60px;
-  }
-  #scene{
-    position:absolute; inset:0; z-index:1;
-  }
+  .hero{ position:relative; min-height:90svh; display:flex; flex-direction:column; justify-content:center; padding:100px 24px 50px; }
+  #scene{ position:absolute; inset:0; z-index:1; }
   .hero-content{ position:relative; z-index:2; }
-  .eyebrow{
-    font-size:12px; letter-spacing:0.24em; text-transform:uppercase;
-    color:var(--gold); margin-bottom:18px;
-    opacity:0; animation:fadeUp 0.9s 0.1s ease forwards;
-  }
-  h1{
-    font-size:clamp(38px, 11vw, 64px);
-    line-height:1.02;
-    margin-bottom:20px;
-    opacity:0; animation:fadeUp 0.9s 0.25s ease forwards;
-  }
+  .eyebrow{ font-size:12px; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; opacity:0; animation:fadeUp 0.9s 0.1s ease forwards; }
+  h1{ font-size:clamp(36px, 10vw, 60px); line-height:1.02; margin-bottom:20px; opacity:0; animation:fadeUp 0.9s 0.25s ease forwards; }
   h1 em{ font-style:italic; color:var(--gold); }
-  .hero p{
-    font-size:16px; line-height:1.6; color:rgba(237,230,218,0.7);
-    max-width:420px; margin-bottom:34px;
-    opacity:0; animation:fadeUp 0.9s 0.4s ease forwards;
-  }
+  .hero p{ font-size:16px; line-height:1.6; color:rgba(237,230,218,0.7); max-width:420px; margin-bottom:30px; opacity:0; animation:fadeUp 0.9s 0.4s ease forwards; }
   @keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
 
   .btn{
-    display:inline-flex; align-items:center; gap:10px;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
     background:var(--gold); color:var(--ink);
     padding:16px 30px; border-radius:2px;
     font-size:13px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600;
     text-decoration:none; border:none; cursor:pointer;
-    opacity:0; animation:fadeUp 0.9s 0.55s ease forwards;
-    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    width:100%;
   }
-  .btn:active{ transform:scale(0.97); }
-  .btn:hover{ box-shadow:0 8px 30px rgba(201,167,107,0.35); }
+  .btn:disabled{ opacity:0.4; cursor:not-allowed; }
+  .btn:active:not(:disabled){ transform:scale(0.98); }
+  .btn-hero{ width:auto; opacity:0; animation:fadeUp 0.9s 0.55s ease forwards; }
+  .btn-outline{ background:transparent; border:1px solid var(--line); color:var(--silk); }
 
-  .scroll-hint{
-    position:absolute; bottom:28px; left:24px;
-    font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
-    color:rgba(237,230,218,0.45);
-    display:flex; align-items:center; gap:8px;
-    z-index:2;
-  }
+  .scroll-hint{ position:absolute; bottom:24px; left:24px; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(237,230,218,0.45); display:flex; align-items:center; gap:8px; z-index:2; }
   .scroll-hint .line{ width:24px; height:1px; background:rgba(237,230,218,0.45); animation:pulseLine 2s ease-in-out infinite; }
   @keyframes pulseLine{ 0%,100%{transform:scaleX(1);} 50%{transform:scaleX(1.6);} }
 
-  /* SIGNATURE STRIP - the "fitting room" layered silhouette */
-  .signature{
-    position:relative;
-    padding:80px 24px;
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-  }
-  .signature-label{
-    font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold);
-    margin-bottom:14px;
-  }
-  .signature h2{
-    font-size:clamp(26px,7vw,38px);
-    max-width:520px;
-    margin-bottom:40px;
-  }
-  .fit-stage{
-    position:relative;
-    height:340px;
-    border-radius:4px;
-    background:linear-gradient(180deg, var(--ink-2), var(--ink));
-    overflow:hidden;
-    border:1px solid var(--line);
-  }
-  .fit-stage canvas{ width:100%; height:100%; display:block; }
-  .fit-caption{
-    position:absolute; bottom:16px; left:16px; right:16px;
-    display:flex; justify-content:space-between; align-items:center;
-    font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(237,230,218,0.55);
-  }
-  .fit-caption .dot{ width:6px; height:6px; border-radius:50%; background:var(--rose); display:inline-block; margin-right:8px; animation:blink 1.6s ease-in-out infinite; }
-  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+  /* TRY-ON STUDIO */
+  .studio{ padding:70px 24px 90px; border-top:1px solid var(--line); }
+  .studio-label{ font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+  .studio h2{ font-size:clamp(26px,7vw,38px); max-width:520px; margin-bottom:36px; }
 
-  /* HOW IT WORKS */
-  .steps{ padding:80px 24px; }
-  .steps h2{ font-size:clamp(26px,7vw,36px); margin-bottom:44px; max-width:480px; }
-  .step{
-    display:flex; gap:20px; padding:28px 0;
-    border-top:1px solid var(--line);
+  .upload-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+  .upload-card{
+    position:relative; aspect-ratio:3/4; border:1px dashed var(--line); border-radius:4px;
+    background:var(--ink-2); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; overflow:hidden; cursor:pointer;
   }
+  .upload-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .upload-card input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .upload-icon{ font-size:22px; color:var(--gold); margin-bottom:8px; }
+  .upload-text{ font-size:12px; letter-spacing:0.06em; color:rgba(237,230,218,0.55); padding:0 12px; }
+  .upload-text b{ color:var(--silk); display:block; font-size:13px; margin-bottom:2px; }
+
+  .result-stage{
+    margin-top:22px; border-radius:4px; border:1px solid var(--line);
+    background:var(--ink-2); min-height:200px;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:12px; padding:24px; text-align:center;
+    overflow:hidden;
+  }
+  .result-stage img{ width:100%; border-radius:2px; }
+  .result-msg{ font-size:13px; color:rgba(237,230,218,0.55); line-height:1.6; }
+  .spinner{ width:26px; height:26px; border-radius:50%; border:2px solid rgba(201,167,107,0.25); border-top-color:var(--gold); animation:spin 0.9s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .steps{ padding:70px 24px; }
+  .steps h2{ font-size:clamp(24px,7vw,32px); margin-bottom:36px; max-width:480px; }
+  .step{ display:flex; gap:20px; padding:24px 0; border-top:1px solid var(--line); }
   .step:last-child{ border-bottom:1px solid var(--line); }
-  .step-num{
-    font-family:'Playfair Display', Georgia, serif;
-    font-size:15px; color:var(--gold); flex-shrink:0; padding-top:2px;
-  }
-  .step-title{ font-size:18px; margin-bottom:6px; }
+  .step-num{ font-family:'Playfair Display', Georgia, serif; font-size:15px; color:var(--gold); flex-shrink:0; padding-top:2px; }
+  .step-title{ font-size:17px; margin-bottom:6px; }
   .step-desc{ font-size:14px; line-height:1.6; color:rgba(237,230,218,0.62); max-width:400px; }
 
-  /* CTA */
-  .cta{
-    padding:100px 24px 90px;
-    text-align:center;
-    background:radial-gradient(ellipse at 50% 0%, rgba(91,58,118,0.35), transparent 65%);
-  }
-  .cta h2{ font-size:clamp(30px,9vw,48px); margin-bottom:18px; }
-  .cta p{ color:rgba(237,230,218,0.65); font-size:15px; margin-bottom:34px; }
-
-  footer{
-    padding:32px 24px; border-top:1px solid var(--line);
-    display:flex; justify-content:space-between; align-items:center;
-    font-size:12px; color:rgba(237,230,218,0.4);
-  }
+  footer{ padding:30px 24px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:rgba(237,230,218,0.4); }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="logo">MIRR<span>A</span></div>
-  <a href="#how">How it works</a>
+  <a href="#studio">Try it on</a>
 </nav>
 
 <section class="hero">
@@ -177,98 +116,82 @@
   <div class="hero-content">
     <div class="eyebrow">Virtual Fitting Room</div>
     <h1 class="display">See it on you<br><em>before</em> you buy it.</h1>
-    <p>Upload a photo. Drop in any outfit. Watch it drape, fit, and move on your own body — rendered in real time, in three dimensions.</p>
-    <a href="#how" class="btn">Explore the concept →</a>
+    <p>Upload your photo. Drop in any outfit. See it rendered on your own body — for real.</p>
+    <a href="#studio" class="btn btn-hero">Try it now →</a>
   </div>
   <div class="scroll-hint"><span class="line"></span> Scroll</div>
 </section>
 
-<section class="signature">
-  <div class="signature-label">01 — The Stage</div>
-  <h2 class="display">Every fit gets its own runway.</h2>
-  <div class="fit-stage">
-    <canvas id="fitCanvas"></canvas>
-    <div class="fit-caption">
-      <span><span class="dot"></span>Live render</span>
-      <span>Drag to rotate</span>
-    </div>
+<section class="studio" id="studio">
+  <div class="studio-label">The Fitting Room</div>
+  <h2 class="display">Two photos. One fit.</h2>
+
+  <div class="upload-grid">
+    <label class="upload-card" id="personCard">
+      <input type="file" accept="image/*" id="personInput">
+      <div class="upload-icon">＋</div>
+      <div class="upload-text"><b>Your photo</b>Front-facing, clear light</div>
+    </label>
+    <label class="upload-card" id="garmentCard">
+      <input type="file" accept="image/*" id="garmentInput">
+      <div class="upload-icon">＋</div>
+      <div class="upload-text"><b>The outfit</b>Flat lay or product shot</div>
+    </label>
+  </div>
+
+  <button class="btn" id="generateBtn" disabled>Generate my fit</button>
+
+  <div class="result-stage" id="resultStage">
+    <div class="result-msg">Your rendered fit will appear here.</div>
   </div>
 </section>
 
-<section class="steps" id="how">
-  <h2 class="display">Three steps. Zero guesswork.</h2>
-
+<section class="steps">
+  <h2 class="display">How it works</h2>
   <div class="step">
     <div class="step-num display">01</div>
-    <div>
-      <div class="step-title">Upload your photo</div>
-      <div class="step-desc">One clear, front-facing shot is all the stage needs to build your fit.</div>
-    </div>
+    <div><div class="step-title">Upload your photo</div><div class="step-desc">One clear, front-facing shot is all the studio needs.</div></div>
   </div>
-
   <div class="step">
     <div class="step-num display">02</div>
-    <div>
-      <div class="step-title">Drop in the outfit</div>
-      <div class="step-desc">A screenshot from any store, any brand. MIRRA reads the garment, not the source.</div>
-    </div>
+    <div><div class="step-title">Drop in the outfit</div><div class="step-desc">A screenshot from any store works — MIRRA reads the garment.</div></div>
   </div>
-
   <div class="step">
     <div class="step-num display">03</div>
-    <div>
-      <div class="step-title">Rotate, share, decide</div>
-      <div class="step-desc">See the drape from every angle before it ever ships to your door.</div>
-    </div>
+    <div><div class="step-title">Get your render</div><div class="step-desc">See the fit on your own body before it ever ships.</div></div>
   </div>
-</section>
-
-<section class="cta">
-  <h2 class="display">Your closet, <em style="color:var(--gold); font-style:italic;">rendered.</em></h2>
-  <p>The fitting room concept, ready to become the real thing.</p>
-  <a href="#" class="btn">Join the waitlist</a>
 </section>
 
 <footer>
   <span>MIRRA</span>
-  <span>Concept preview</span>
+  <span>AI-powered fitting</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-  // ---- Hero background scene: floating fabric-like ribbon field ----
+  // Hero background scene
   (function(){
     const container = document.getElementById('scene');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(50, window.innerWidth/window.innerHeight, 0.1, 100);
     camera.position.set(0, 0, 9);
-
     const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
-
     const group = new THREE.Group();
     scene.add(group);
-
     const colors = [0xC9A76B, 0x5B3A76, 0xB5657A, 0xEDE6DA];
     const ribbons = [];
     for(let i=0;i<7;i++){
       const geo = new THREE.PlaneGeometry(2.2, 5, 24, 24);
-      const mat = new THREE.MeshBasicMaterial({
-        color: colors[i % colors.length],
-        transparent:true,
-        opacity:0.10 + (i%3)*0.05,
-        side:THREE.DoubleSide,
-        wireframe:true
-      });
+      const mat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length], transparent:true, opacity:0.10 + (i%3)*0.05, side:THREE.DoubleSide, wireframe:true });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set((Math.random()-0.5)*10, (Math.random()-0.5)*6, (Math.random()-0.5)*6 - 2);
       mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
       group.add(mesh);
       ribbons.push({mesh, speed:0.1 + Math.random()*0.15, offset:Math.random()*10});
     }
-
     function animate(t){
       requestAnimationFrame(animate);
       const time = t * 0.0006;
@@ -281,7 +204,6 @@
       renderer.render(scene, camera);
     }
     requestAnimationFrame(animate);
-
     window.addEventListener('resize', ()=>{
       camera.aspect = window.innerWidth/window.innerHeight;
       camera.updateProjectionMatrix();
@@ -289,67 +211,101 @@
     });
   })();
 
-  // ---- Fitting stage: rotating garment silhouette, drag to rotate ----
-  (function(){
-    const canvas = document.getElementById('fitCanvas');
-    const stage = canvas.parentElement;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, stage.clientWidth/stage.clientHeight, 0.1, 100);
-    camera.position.set(0, 0.4, 5.5);
+  // Upload + try-on logic
+  let personData = null, garmentData = null;
+  const personInput = document.getElementById('personInput');
+  const garmentInput = document.getElementById('garmentInput');
+  const personCard = document.getElementById('personCard');
+  const garmentCard = document.getElementById('garmentCard');
+  const generateBtn = document.getElementById('generateBtn');
+  const resultStage = document.getElementById('resultStage');
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
-    renderer.setSize(stage.clientWidth, stage.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const key = new THREE.PointLight(0xC9A76B, 1.4);
-    key.position.set(3,3,4);
-    scene.add(key);
-    const fill = new THREE.PointLight(0x5B3A76, 1.1);
-    fill.position.set(-3,-1,3);
-    scene.add(fill);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
-
-    // Abstract "garment" form: torso-like tapered torus-knot-ish silhouette using layered rings
-    const garment = new THREE.Group();
-    const ringMat = new THREE.MeshStandardMaterial({ color:0xEDE6DA, metalness:0.35, roughness:0.35, wireframe:false });
-    for(let i=0;i<10;i++){
-      const t = i/9;
-      const radius = 0.9 - Math.pow(t-0.35,2)*1.1 + 0.35;
-      const geo = new THREE.TorusGeometry(Math.max(radius,0.15), 0.045, 12, 40);
-      const ring = new THREE.Mesh(geo, ringMat);
-      ring.position.y = 1.6 - t*3.2;
-      ring.rotation.x = Math.PI/2;
-      garment.add(ring);
-    }
-    scene.add(garment);
-
-    let dragging = false, lastX = 0, rotY = 0.6, velocity = 0.004;
-    function pointerDown(x){ dragging = true; lastX = x; }
-    function pointerMove(x){ if(!dragging) return; const dx = x - lastX; rotY += dx*0.005; lastX = x; }
-    function pointerUp(){ dragging = false; }
-
-    canvas.addEventListener('mousedown', e=>pointerDown(e.clientX));
-    window.addEventListener('mousemove', e=>pointerMove(e.clientX));
-    window.addEventListener('mouseup', pointerUp);
-    canvas.addEventListener('touchstart', e=>pointerDown(e.touches[0].clientX), {passive:true});
-    canvas.addEventListener('touchmove', e=>pointerMove(e.touches[0].clientX), {passive:true});
-    canvas.addEventListener('touchend', pointerUp);
-
-    function animate(){
-      requestAnimationFrame(animate);
-      if(!dragging) rotY += velocity;
-      garment.rotation.y = rotY;
-      garment.rotation.z = Math.sin(rotY*0.5)*0.05;
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', ()=>{
-      camera.aspect = stage.clientWidth/stage.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(stage.clientWidth, stage.clientHeight);
+  function fileToDataUrl(file){
+    return new Promise((resolve, reject)=>{
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
     });
-  })();
+  }
+
+  function showPreview(card, dataUrl){
+    const existing = card.querySelector('img');
+    if(existing) existing.remove();
+    const img = document.createElement('img');
+    img.src = dataUrl;
+    card.querySelector('.upload-icon').style.display = 'none';
+    card.querySelector('.upload-text').style.display = 'none';
+    card.appendChild(img);
+  }
+
+  function checkReady(){
+    generateBtn.disabled = !(personData && garmentData);
+  }
+
+  personInput.addEventListener('change', async (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    personData = await fileToDataUrl(file);
+    showPreview(personCard, personData);
+    checkReady();
+  });
+
+  garmentInput.addEventListener('change', async (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    garmentData = await fileToDataUrl(file);
+    showPreview(garmentCard, garmentData);
+    checkReady();
+  });
+
+  generateBtn.addEventListener('click', async ()=>{
+    generateBtn.disabled = true;
+    generateBtn.textContent = 'Rendering…';
+    resultStage.innerHTML = '<div class="spinner"></div><div class="result-msg">This can take up to a minute. Sit tight.</div>';
+
+    try {
+      const resp = await fetch('/api/tryon', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ personImage: personData, garmentImage: garmentData })
+      });
+      const data = await resp.json();
+
+      if(!resp.ok || data.error){
+        resultStage.innerHTML = `<div class="result-msg">${data.error || 'Something went wrong. Try again.'}</div>`;
+      } else if (data.output) {
+        const url = Array.isArray(data.output) ? data.output[0] : data.output;
+        resultStage.innerHTML = `<img src="${url}" alt="Your fit">`;
+      } else if (data.predictionId) {
+        resultStage.innerHTML = '<div class="spinner"></div><div class="result-msg">Still rendering — checking again…</div>';
+        pollResult(data.predictionId);
+      }
+    } catch(err){
+      resultStage.innerHTML = '<div class="result-msg">Network error. Check your connection and try again.</div>';
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = 'Generate my fit';
+    }
+  });
+
+  async function pollResult(id){
+    for(let i=0;i<20;i++){
+      await new Promise(r=>setTimeout(r, 3000));
+      const resp = await fetch(`/api/tryon/${id}`);
+      const data = await resp.json();
+      if(data.status === 'succeeded'){
+        const url = Array.isArray(data.output) ? data.output[0] : data.output;
+        resultStage.innerHTML = `<img src="${url}" alt="Your fit">`;
+        return;
+      }
+      if(data.status === 'failed' || data.status === 'canceled'){
+        resultStage.innerHTML = '<div class="result-msg">The render failed. Try different photos.</div>';
+        return;
+      }
+    }
+    resultStage.innerHTML = '<div class="result-msg">Taking longer than expected. Refresh and try again shortly.</div>';
+  }
 </script>
 
 </body>
